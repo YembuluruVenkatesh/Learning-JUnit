@@ -1,0 +1,77 @@
+Our Complete Roadmap
+
+This is the same roadmap used by many enterprise Spring Boot teams:
+
+Day 1: JUnit fundamentals, assertions, running tests ✅
+Day 2: Test lifecycle (@BeforeEach, @AfterEach, @BeforeAll, @AfterAll), @DisplayName, @Disabled, grouped assertions
+Day 3: Parameterized tests, repeated tests, exception testing (assertThrows), timeout testing
+Day 4: Mockito fundamentals (@Mock, @InjectMocks, stubbing, verification)
+Day 5: Spring Boot testing (@SpringBootTest, @WebMvcTest, @DataJpaTest, MockMvc)
+Day 6: Testing REST controllers, services, repositories, and exception handlers
+Day 7: Testcontainers, JaCoCo code coverage, CI/CD integration, production testing practices, and advanced interview questions
+
+
+
+----------------------------------------------------------------------------------------------------
+
+Day 1
+│
+├── JUnit Fundamentals
+├── Assertions
+├── Running Tests
+├── Understanding Test Reports
+└── Interview Questions
+
+Day 2
+│
+├── @BeforeEach
+├── @AfterEach
+├── @BeforeAll
+├── @AfterAll
+├── @DisplayName
+├── @Disabled
+└── assertAll()
+
+Day 3
+│
+├── Parameterized Tests
+├── assertThrows()
+├── assertTimeout()
+├── Repeated Tests
+└── Assumptions
+
+Day 4
+│
+Mockito
+│
+├── @Mock
+├── @InjectMocks
+├── @Spy
+├── when()
+├── verify()
+└── ArgumentMatchers
+
+Day 5
+│
+Spring Boot Testing
+│
+├── @SpringBootTest
+├── @WebMvcTest
+├── @MockBean
+├── MockMvc
+└── JSON Testing
+
+Day 6
+│
+Repository Testing
+
+Day 7
+│
+Integration Testing
+│
+├── TestContainers
+├── JaCoCo
+├── Code Coverage
+└── CI/CD
+
+-------------------------------------------------------------------------------------
