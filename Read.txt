@@ -75,3 +75,37 @@ Integration Testing
 └── CI/CD
 
 -------------------------------------------------------------------------------------
+
+Day 1
+✅ @Test
+✅ assertEquals()
+✅ assertNotEquals()
+✅ assertTrue()
+✅ assertFalse()
+✅ assertNull()
+✅ assertNotNull()
+✅ assertSame()
+✅ assertNotSame()
+✅ assertArrayEquals()
+Day 2
+✅ @BeforeEach
+✅ @AfterEach
+✅ @BeforeAll
+✅ @AfterAll
+✅ @DisplayName
+✅ @Disabled
+✅ assertAll()
+Day 3
+✅ @ParameterizedTest
+✅ @ValueSource
+✅ @NullSource
+✅ @EmptySource
+✅ @CsvSource
+✅ @MethodSource
+✅ assertThrows()
+✅ assertDoesNotThrow()
+✅ assertTimeout()
+✅ @RepeatedTest
+✅ SLF4J Logging
+
+

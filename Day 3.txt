@@ -1,0 +1,43 @@
+Day 3 - Advanced JUnit Testing
+
+
+@ParameterizedTest
+@ValueSource
+@NullSource
+@EmptySource
+@CsvSource
+@MethodSource
+
+assertThrows()
+assertDoesNotThrow()
+assertTimeout()
+
+@RepeatedTest
+
+These are heavily used in enterprise applications.
+
+---------------------------------------------------------------------------
+
+Difference between @Test and @ParameterizedTest?
+
+@Test executes once.
+
+@ParameterizedTest executes multiple times with different input values.
+
+Why use assertThrows()?
+
+To verify that a method throws an expected exception.
+
+Why use assertTimeout()?
+
+To ensure code completes within a specified duration.
+
+What is @CsvSource?
+
+A parameter provider that supplies multiple input values to a parameterized test.
+
+Difference between @NullSource and @EmptySource?
+
+Annotation	Value Passed
+@NullSource	null
+@EmptySource	""
