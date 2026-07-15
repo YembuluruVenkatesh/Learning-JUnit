@@ -41,3 +41,50 @@ Difference between @NullSource and @EmptySource?
 Annotation	Value Passed
 @NullSource	null
 @EmptySource	""
+
+----------------------------------------------------------------------------------
+
+Expected Console Output
+INFO  Starting EmployeeService Test Suite
+
+INFO  Creating EmployeeService Object...
+INFO  Running Test : shouldReturnDepartment()
+INFO  Cleaning Test Resources...
+
+INFO  Creating EmployeeService Object...
+INFO  Running Test : shouldReturnBonusEligibility()
+INFO  Cleaning Test Resources...
+
+INFO  Creating EmployeeService Object...
+INFO  Running Test : shouldValidateEmployee()
+INFO  Cleaning Test Resources...
+
+INFO  Checking Bonus Eligibility for Salary : 50000
+INFO  Checking Bonus Eligibility for Salary : 60000
+INFO  Checking Bonus Eligibility for Salary : 70000
+
+INFO  Checking Null Employee Name
+INFO  Exception Message : Name cannot be null
+
+INFO  Checking Empty Employee Name
+INFO  Exception Message : Name cannot be empty
+
+INFO  Role Code : DEV | Expected Role : Developer
+INFO  Role Code : QA | Expected Role : Tester
+INFO  Role Code : BA | Expected Role : Business Analyst
+
+INFO  Checking MethodSource with Role Code : DEV
+INFO  Checking MethodSource with Role Code : QA
+INFO  Checking MethodSource with Role Code : BA
+
+INFO  Validating Exception Message
+
+INFO  Checking assertDoesNotThrow()
+
+INFO  Checking Execution Timeout
+
+INFO  Repeated Test Execution : 1 of 3
+INFO  Repeated Test Execution : 2 of 3
+INFO  Repeated Test Execution : 3 of 3
+
+INFO  EmployeeService Test Suite Finished
