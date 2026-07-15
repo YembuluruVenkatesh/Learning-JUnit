@@ -1,9 +1,15 @@
 package com.example.JUnit.model;
 
+import jakarta.persistence.*;
+
+@Entity
 public class Employee {
 
+    @Id
     private Integer id;
+
     private String name;
+
     private double salary;
 
     public Employee() {
@@ -14,6 +20,8 @@ public class Employee {
         this.name = name;
         this.salary = salary;
     }
+
+    // Getters & Setters
 
     public Integer getId() {
         return id;
@@ -37,5 +45,14 @@ public class Employee {
 
     public void setSalary(double salary) {
         this.salary = salary;
+    }
+
+    @Override
+    public String toString() {
+        return "Employee{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", salary=" + salary +
+                '}';
     }
 }

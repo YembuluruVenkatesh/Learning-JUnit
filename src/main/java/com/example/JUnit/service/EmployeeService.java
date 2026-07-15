@@ -1,60 +1,57 @@
 package com.example.JUnit.service;
 
 import com.example.JUnit.model.Employee;
+import com.example.JUnit.repository.EmployeeRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
 
+import java.util.List;
+
+@Service
 public class EmployeeService {
 
-    public Employee getEmployee() {
-        return new Employee(101, "Venkatesh", 80000);
+    private static final Logger log =  LoggerFactory.getLogger(EmployeeService.class);
+
+    private final EmployeeRepository repository;
+
+    public EmployeeService(EmployeeRepository repository) {
+        this.repository = repository;
     }
 
-    public boolean isEligibleForBonus(double salary) {
-        return salary >= 50000;
+    public Employee saveEmployee(Employee employee) {
+
+        log.info("Saving Employee : {}", employee);
+
+        return repository.save(employee);
     }
 
-    public String getDepartment() {
-        return "IT";
+    public Employee getEmployee(Integer id) {
+
+        log.info("Fetching Employee with ID : {}", id);
+
+        return repository.findById(id).orElse(null);
     }
 
-    public String getNullDepartment() {
-        return null;
+    public List<Employee> getAllEmployees() {
+
+        log.info("Fetching All Employees");
+
+        return repository.findAll();
     }
 
-    public int[] getRatings() {
-        return new int[]{5,4,5};
+    public Employee updateEmployee(Employee employee) {
+
+        log.info("Updating Employee : {}", employee);
+
+        return repository.save(employee);
     }
 
-    // NEW METHODS
+    public void deleteEmployee(Integer id) {
 
-    public int calculateBonus(int salary) {
-        return salary / 10;
-    }
+        log.info("Deleting Employee : {}", id);
 
-    public String validateEmployeeName(String name) {
-
-        if(name == null) {
-            throw new IllegalArgumentException("Name cannot be null");
-        }
-
-        if(name.isBlank()) {
-            throw new IllegalArgumentException("Name cannot be empty");
-        }
-
-        return name;
-    }
-
-    public String getRole(String code) {
-
-        if("DEV".equals(code))
-            return "Developer";
-
-        if("QA".equals(code))
-            return "Tester";
-
-        if("BA".equals(code))
-            return "Business Analyst";
-
-        return "Unknown";
+        repository.deleteById(id);
     }
 
 }

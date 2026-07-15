@@ -1,0 +1,78 @@
+Day 4 - Mockito Fundamentals (Enterprise Level)
+
+Why Mockito?
+
+Let's consider a real Spring Boot application.
+
+                Client
+                   │
+                   ▼
+         EmployeeController
+                   │
+                   ▼
+          EmployeeService
+                   │
+                   ▼
+        EmployeeRepository
+                   │
+                   ▼
+              MySQL Database
+-------------------------------------------------------------
+
+Suppose EmployeeService has this method:
+
+public Employee getEmployeeById(Integer id) {
+    return repository.findById(id).orElse(null);
+}
+
+Now ask yourself:
+
+How do we test EmployeeService?
+
+If we use the real repository:
+
+❌ Database must be running
+❌ Data must exist
+❌ Test becomes slow
+❌ Test depends on external resources
+
+That's not a true unit test.
+-------------------------------------------------------------------
+
+The Solution: Mockito
+
+Mockito creates a fake object (Mock).
+
+Instead of:
+
+EmployeeService
+       │
+       ▼
+Real Database
+
+we use:
+
+EmployeeService
+       │
+       ▼
+Fake Repository (Mockito)
+
+This means:
+
+No database
+No network
+Fast execution
+Predictable results
+
+-----------------------------------------------------------------------
+
+
+✅ What is a Mock?
+✅ @Mock
+✅ @InjectMocks
+✅ when(...).thenReturn(...)
+✅ verify(...)
+✅ times()
+✅ never()
+✅ Difference between Mock and Real Object
+

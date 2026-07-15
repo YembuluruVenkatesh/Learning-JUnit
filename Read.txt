@@ -108,4 +108,24 @@ Day 3
 ✅ @RepeatedTest
 ✅ SLF4J Logging
 
+--------------------------------Mockito-------------------------------------
+
+@Mock
+@InjectMocks
+MockitoExtension
+when()
+thenReturn()
+verify()
+times()
+never()
+verifyNoInteractions()
+verifyNoMoreInteractions()
+
+any()
+eq()
+isNull()
+ArgumentCaptor
+thenThrow()
+doThrow()
+
 
