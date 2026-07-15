@@ -1,0 +1,45 @@
+Day 2 - JUnit Test Lifecycle - 🎯 Goals
+
+By the end of today, you will understand:
+
+✅ @BeforeEach
+✅ @AfterEach
+✅ @BeforeAll
+✅ @AfterAll
+✅ @DisplayName
+✅ @Disabled
+✅ assertAll()
+✅ JUnit Execution Order
+
+-------------------------------------------------
+
+JUnit Lifecycle Diagram
+
+                  Start
+                    │
+                    ▼
+             @BeforeAll
+                    │
+                    ▼
+          ┌─────────────────┐
+          │  @BeforeEach    │
+          └─────────────────┘
+                    │
+                    ▼
+                 @Test
+                    │
+                    ▼
+          ┌─────────────────┐
+          │  @AfterEach     │
+          └─────────────────┘
+                    │
+             Repeat for every
+                @Test method
+                    │
+                    ▼
+              @AfterAll
+                    │
+                    ▼
+                   End
+
+---------------------------------------------

@@ -1,60 +1,85 @@
 package com.example.JUnit.service;
 
-import org.junit.jupiter.api.Test;
+import com.example.JUnit.model.Employee;
+import org.junit.jupiter.api.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class EmployeeServiceTest {
 
-    EmployeeService service = new EmployeeService();
+    EmployeeService service;
+
+    @BeforeAll
+    static void beforeAllTests() {
+
+        System.out.println("=========== Starting Test Suite ===========");
+
+    }
+
+    @AfterAll
+    static void afterAllTests() {
+
+        System.out.println("=========== Test Suite Finished ===========");
+
+    }
+
+    @BeforeEach
+    void setup() {
+
+        System.out.println("Creating EmployeeService Object");
+
+        service = new EmployeeService();
+
+    }
+
+    @AfterEach
+    void cleanup() {
+
+        System.out.println("Cleaning Resources");
+
+    }
 
     @Test
+    @DisplayName("Verify Employee Department")
     void shouldReturnDepartment() {
+
+        System.out.println("Running shouldReturnDepartment()");
+
         assertEquals("IT", service.getDepartment());
+
     }
 
     @Test
-    void shouldNotReturnHRDepartment() {
-        assertNotEquals("HR", service.getDepartment());
-    }
+    void shouldReturnBonusEligibility() {
 
-    @Test
-    void employeeShouldBeEligibleForBonus() {
+        System.out.println("Running shouldReturnBonusEligibility()");
+
         assertTrue(service.isEligibleForBonus(70000));
+
     }
 
     @Test
-    void employeeShouldNotBeEligibleForBonus() {
-        assertFalse(service.isEligibleForBonus(25000));
+    @Disabled("Bonus module is under development")
+    void shouldCalculateBonus() {
+
     }
 
     @Test
-    void departmentShouldBeNull() {
-        assertNull(service.getNullDepartment());
+    void shouldValidateEmployee() {
+
+        System.out.println("Running shouldValidateEmployee()");
+
+        Employee employee = service.getEmployee();
+
+        assertAll(
+                () -> assertEquals(101, employee.getId()),
+                () -> assertEquals("Venkatesh", employee.getName()),
+                () -> assertEquals(80000, employee.getSalary()),
+                () -> assertNotNull(employee)
+        );
+
     }
 
-    @Test
-    void employeeShouldNotBeNull() {
-        assertNotNull(service.getEmployee());
-    }
+    
 
-    @Test
-    void sameObjectReference() {
-        EmployeeService s1 = service;
-        EmployeeService s2 = service;
-        assertSame(s1, s2);
-    }
-
-    @Test
-    void differentObjects() {
-        EmployeeService s1 = new EmployeeService();
-        EmployeeService s2 = new EmployeeService();
-        assertNotSame(s1, s2);
-    }
-
-    @Test
-    void employeeRatings() {
-        int[] expected = {5,4,5};
-        assertArrayEquals(expected, service.getRatings());
-    }
 }

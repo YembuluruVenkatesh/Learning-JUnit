@@ -1,0 +1,56 @@
+Day 1 Complete Enterprise Implementation
+
+
+JUnit Engine
+       │
+       ▼
+@Test Annotation
+       │
+       ▼
+Assertions
+       │
+       ▼
+Execution Flow
+       │
+       ▼
+Test Reports
+       │
+       ▼
+Failed Tests
+       │
+       ▼
+Best Practices
+
+Step 1: What Happens When You Click Run?
+
+Suppose you have this test:
+
+@Test
+void shouldReturnDepartment() {
+    assertEquals("IT", service.getDepartment());
+}
+
+When you click Run in IntelliJ:
+
+JUnit Engine
+      │
+      ▼
+Find every @Test
+      │
+      ▼
+Create EmployeeServiceTest Object
+      │
+      ▼
+Execute shouldReturnDepartment()
+      │
+      ▼
+Execute assertEquals()
+      │
+      ▼
+Compare Expected vs Actual
+      │
+      ▼
+PASS / FAIL
+
+This entire process usually takes only a few milliseconds.
+
