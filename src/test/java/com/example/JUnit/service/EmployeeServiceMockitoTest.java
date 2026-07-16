@@ -5,6 +5,7 @@ import com.example.JUnit.repository.EmployeeRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -188,5 +189,119 @@ class EmployeeServiceMockitoTest {
         verify(repository).findById(101);
 
         verifyNoMoreInteractions(repository);
+    }
+
+    @Test
+    void shouldSaveEmployeeUsingAnyMatcher() {
+
+        log.info("========== shouldSaveEmployeeUsingAnyMatcher ==========");
+
+        Employee employee = new Employee(103, "Kiran", 85000);
+
+        when(repository.save(any(Employee.class)))
+                .thenReturn(employee);
+
+        Employee result = service.saveEmployee(employee);
+
+        assertAll(
+                () -> assertNotNull(result),
+                () -> assertEquals(103, result.getId()),
+                () -> assertEquals("Kiran", result.getName()),
+                () -> assertEquals(85000, result.getSalary())
+        );
+
+        verify(repository).save(any(Employee.class));
+
+        log.info("Test Completed Successfully");
+    }
+
+    @Test
+    void shouldFindEmployeeUsingEqMatcher() {
+
+        log.info("========== shouldFindEmployeeUsingEqMatcher ==========");
+
+        Employee employee = new Employee(101, "Venkatesh", 80000);
+
+        when(repository.findById(eq(101)))
+                .thenReturn(Optional.of(employee));
+
+        Employee result = service.getEmployee(101);
+
+        assertNotNull(result);
+
+        verify(repository).findById(eq(101));
+
+        log.info("EQ Matcher Verified Successfully");
+    }
+
+    @Test
+    void shouldCaptureSavedEmployee() {
+
+        log.info("========== shouldCaptureSavedEmployee ==========");
+
+        Employee employee = new Employee(104, "Anil", 75000);
+
+        when(repository.save(any(Employee.class)))
+                .thenReturn(employee);
+
+        service.saveEmployee(employee);
+
+        ArgumentCaptor<Employee> captor =
+                ArgumentCaptor.forClass(Employee.class);
+
+        verify(repository).save(captor.capture());
+
+        Employee capturedEmployee = captor.getValue();
+
+        assertAll(
+                () -> assertEquals(104, capturedEmployee.getId()),
+                () -> assertEquals("Anil", capturedEmployee.getName()),
+                () -> assertEquals(75000, capturedEmployee.getSalary())
+        );
+
+        log.info("Captured Employee : {}", capturedEmployee);
+    }
+
+    @Test
+    void shouldThrowExceptionWhenSaveFails() {
+
+        log.info("========== shouldThrowExceptionWhenSaveFails ==========");
+
+        Employee employee = new Employee(105, "Ravi", 70000);
+
+        when(repository.save(any(Employee.class)))
+                .thenThrow(new RuntimeException("Database Error"));
+
+        RuntimeException exception = assertThrows(
+                RuntimeException.class,
+                () -> service.saveEmployee(employee)
+        );
+
+        assertEquals("Database Error", exception.getMessage());
+
+        verify(repository).save(any(Employee.class));
+
+        log.info("Exception Verified Successfully");
+    }
+
+    @Test
+    void shouldThrowExceptionWhenDeleteFails() {
+
+        log.info("========== shouldThrowExceptionWhenDeleteFails ==========");
+
+        doThrow(new RuntimeException("Delete Failed"))
+                .when(repository)
+                .deleteById(101);
+
+        RuntimeException exception = assertThrows(
+                RuntimeException.class,
+                () -> service.deleteEmployee(101)
+        );
+
+        assertEquals("Delete Failed", exception.getMessage());
+
+        verify(repository).deleteById(101);
+
+        log.info("Delete Exception Verified Successfully");
     }
 }

@@ -1,0 +1,661 @@
+1. @Test
+Used to mark a method as a test case.
+JUnit executes methods annotated with @Test.
+@Test
+void testAdd() {
+    // test code
+}
+2. assertEquals()
+
+Purpose: Checks whether the expected value and actual value are equal.
+
+assertEquals(10, 5 + 5);
+
+✅ Passes if both values are equal.
+
+3. assertNotEquals()
+
+Purpose: Checks whether two values are NOT equal.
+
+assertNotEquals(10, 5 + 4);
+
+✅ Passes if values are different.
+
+4. assertTrue()
+
+Purpose: Checks whether a condition is true.
+
+assertTrue(10 > 5);
+
+✅ Passes if condition is true.
+
+5. assertFalse()
+
+Purpose: Checks whether a condition is false.
+
+assertFalse(5 > 10);
+
+✅ Passes if condition is false.
+
+6. assertNull()
+
+Purpose: Checks whether an object is null.
+
+String name = null;
+
+assertNull(name);
+
+✅ Passes if object is null.
+
+7. assertNotNull()
+
+Purpose: Checks whether an object is NOT null.
+
+String name = "Venkat";
+
+assertNotNull(name);
+
+✅ Passes if object contains a value.
+
+8. assertSame()
+
+Purpose: Checks whether two references point to the same object in memory.
+
+String s1 = "Java";
+String s2 = s1;
+
+assertSame(s1, s2);
+
+✅ Passes because both reference the same object.
+
+9. assertNotSame()
+
+Purpose: Checks whether two references point to different objects.
+
+String s1 = new String("Java");
+String s2 = new String("Java");
+
+assertNotSame(s1, s2);
+
+✅ Passes because they are different objects.
+
+10. assertArrayEquals()
+
+Purpose: Checks whether two arrays contain the same elements in the same order.
+
+int[] expected = {1,2,3};
+int[] actual = {1,2,3};
+
+assertArrayEquals(expected, actual);
+
+✅ Passes if both arrays have identical elements.
+
+Quick Revision Table
+Assertion	Purpose
+@Test	Marks a method as a test case
+assertEquals()	Checks if two values are equal
+assertNotEquals()	Checks if two values are different
+assertTrue()	Checks if condition is true
+assertFalse()	Checks if condition is false
+assertNull()	Checks if object is null
+assertNotNull()	Checks if object is not null
+assertSame()	Checks if both references point to the same object
+assertNotSame()	Checks if references point to different objects
+assertArrayEquals()	Checks if two arrays are equal
+
+---------------------------------------------------------------------------------------------
+1. @BeforeEach
+
+Purpose: Runs before every test method.
+
+Use Case: Initialize objects or setup data before each test.
+
+@BeforeEach
+void setUp() {
+    System.out.println("Runs before every test");
+}
+
+✅ Executes before each @Test.
+
+2. @AfterEach
+
+Purpose: Runs after every test method.
+
+Use Case: Clean up resources after each test.
+
+@AfterEach
+void tearDown() {
+    System.out.println("Runs after every test");
+}
+
+✅ Executes after each @Test.
+
+3. @BeforeAll
+
+Purpose: Runs only once before all test methods.
+
+Use Case: Database connection, loading configuration, etc.
+
+Note: Method must be static (unless using a per-class test instance).
+
+@BeforeAll
+static void init() {
+    System.out.println("Runs once before all tests");
+}
+
+✅ Executes only one time.
+
+4. @AfterAll
+
+Purpose: Runs only once after all test methods.
+
+Use Case: Close database connection, release resources.
+
+Note: Method must be static.
+
+@AfterAll
+static void cleanup() {
+    System.out.println("Runs once after all tests");
+}
+
+✅ Executes only one time.
+
+5. @DisplayName
+
+Purpose: Gives a custom name to a test.
+
+Use Case: Makes test reports easier to read.
+
+@DisplayName("Addition Test")
+@Test
+void testAdd() {
+    assertEquals(10, 5 + 5);
+}
+
+Output:
+
+Addition Test ✔
+6. @Disabled
+
+Purpose: Skips a test.
+
+Use Case: Feature not completed or test temporarily not required.
+
+@Disabled
+@Test
+void testLogin() {
+    // This test will not execute
+}
+
+✅ Test is ignored.
+
+7. assertAll()
+
+Purpose: Executes multiple assertions together.
+
+If one assertion fails, JUnit still checks the remaining assertions and reports all failures.
+
+assertAll(
+    () -> assertEquals(10, 5 + 5),
+    () -> assertTrue(20 > 10),
+    () -> assertNotNull("Java")
+);
+
+✅ Useful when validating multiple conditions in one test.
+
+Execution Order
+@BeforeAll      (Runs once)
+
+    ↓
+
+@BeforeEach     (Runs before every test)
+
+@Test
+
+@AfterEach      (Runs after every test)
+
+--------------------------
+
+@BeforeEach
+
+@Test
+
+@AfterEach
+
+--------------------------
+
+@BeforeEach
+
+@Test
+
+@AfterEach
+
+    ↓
+
+@AfterAll       (Runs once)
+Quick Revision Table
+Annotation / Assertion	Purpose
+@BeforeEach	Runs before every test
+@AfterEach	Runs after every test
+@BeforeAll	Runs once before all tests
+@AfterAll	Runs once after all tests
+@DisplayName	Gives a custom name to a test
+@Disabled	Skips a test
+assertAll()	Executes multiple assertions together
+Interview Tips
+@BeforeEach → Runs before every test.
+@AfterEach → Runs after every test.
+@BeforeAll → Runs once before all tests.
+@AfterAll → Runs once after all tests.
+@DisplayName → Improves readability in test reports.
+@Disabled → Temporarily skips a test.
+assertAll() → Groups multiple assertions so all are evaluated, even if one fails.
+
+Memory Trick:
+
+Each = Every test
+All = One time
+DisplayName = Friendly test name
+Disabled = Skip test
+assertAll = Check everything together
+
+------------------------------------------------------------------------------------
+
+1. @ParameterizedTest
+
+Purpose: Runs the same test multiple times with different input values.
+
+Use Case: Avoid writing multiple test methods for different inputs.
+
+@ParameterizedTest
+@ValueSource(ints = {1, 2, 3})
+void testNumbers(int number) {
+    assertTrue(number > 0);
+}
+
+✅ Same test runs for 1, 2, and 3.
+
+2. @ValueSource
+
+Purpose: Supplies a single list of values to a parameterized test.
+
+@ParameterizedTest
+@ValueSource(strings = {"Java", "Spring", "JUnit"})
+void testStrings(String value) {
+    assertNotNull(value);
+}
+
+✅ Test runs once for each value.
+
+3. @NullSource
+
+Purpose: Passes a null value to the test.
+
+@ParameterizedTest
+@NullSource
+void testNull(String value) {
+    assertNull(value);
+}
+
+✅ Used to test null inputs.
+
+4. @EmptySource
+
+Purpose: Passes an empty value.
+
+Examples:
+
+Empty String ("")
+Empty List ([])
+Empty Set
+@ParameterizedTest
+@EmptySource
+void testEmpty(String value) {
+    assertTrue(value.isEmpty());
+}
+
+✅ Used to test empty inputs.
+
+5. @CsvSource
+
+Purpose: Passes multiple values (columns) to a test.
+
+@ParameterizedTest
+@CsvSource({
+    "2,3,5",
+    "5,5,10",
+    "10,20,30"
+})
+void testAdd(int a, int b, int result) {
+    assertEquals(result, a + b);
+}
+
+✅ Each row is one test execution.
+
+6. @MethodSource
+
+Purpose: Gets test data from another method.
+
+static Stream<String> names() {
+    return Stream.of("Java", "Spring", "JUnit");
+}
+
+@ParameterizedTest
+@MethodSource("names")
+void testName(String name) {
+    assertNotNull(name);
+}
+
+✅ Useful when test data is dynamic or large.
+
+7. assertThrows()
+
+Purpose: Checks whether an exception is thrown.
+
+assertThrows(ArithmeticException.class, () -> {
+    int result = 10 / 0;
+});
+
+✅ Passes if the expected exception occurs.
+
+8. assertDoesNotThrow()
+
+Purpose: Ensures no exception is thrown.
+
+assertDoesNotThrow(() -> {
+    int result = 10 / 2;
+});
+
+✅ Passes if code executes without exceptions.
+
+9. assertTimeout()
+
+Purpose: Checks whether code finishes within a specified time.
+
+assertTimeout(Duration.ofSeconds(2), () -> {
+    Thread.sleep(1000);
+});
+
+✅ Passes if execution completes within 2 seconds.
+
+10. @RepeatedTest
+
+Purpose: Runs the same test multiple times.
+
+@RepeatedTest(3)
+void testRepeat() {
+    System.out.println("Running...");
+}
+
+✅ Test executes 3 times.
+
+11. SLF4J Logging
+
+Purpose: Logs application information, warnings, and errors.
+
+Why use logging?
+
+Track application flow
+Debug issues
+Monitor errors
+Avoid using System.out.println()
+Example
+private static final Logger logger =
+    LoggerFactory.getLogger(MyClass.class);
+
+logger.info("Application started");
+logger.debug("Debug message");
+logger.warn("Warning message");
+logger.error("Error occurred");
+
+Common Log Levels
+Level	Purpose
+TRACE	Very detailed information
+DEBUG	Debugging information
+INFO	General application events
+WARN	Warning messages
+ERROR	Errors and exceptions
+
+Quick Revision Table
+
+Annotation / Assertion	Purpose
+@ParameterizedTest	Runs the same test with different inputs
+@ValueSource	Supplies one list of values
+@NullSource	Supplies null value
+@EmptySource	Supplies an empty value
+@CsvSource	Supplies multiple values in rows
+@MethodSource	Supplies data from another method
+assertThrows()	Verifies an exception is thrown
+assertDoesNotThrow()	Verifies no exception is thrown
+assertTimeout()	Verifies execution completes within a time limit
+@RepeatedTest	Runs the same test multiple times
+SLF4J Logging	Logs application events and errors
+
+Interview Tips
+@ParameterizedTest → Write one test, run it with many inputs.
+@ValueSource → Single input type (int, String, etc.).
+@CsvSource → Multiple input values (rows and columns).
+@MethodSource → Best for complex or dynamic test data.
+assertThrows() → Test exception scenarios.
+assertDoesNotThrow() → Verify successful execution.
+assertTimeout() → Check performance by limiting execution time.
+@RepeatedTest → Useful for retry or stability testing.
+SLF4J → Standard logging framework used in Spring Boot applications.
+
+Memory Trick
+Parameterized = One test, many inputs
+ValueSource = One column of values
+CsvSource = Multiple columns
+MethodSource = Data from a method
+Throws = Exception expected
+DoesNotThrow = No exception expected
+Timeout = Finish on time
+RepeatedTest = Run again and again
+
+-----------------------------------------------------------------------------------
+1. @Mock
+
+Purpose: Creates a fake (mock) object.
+
+Use Case: Avoid using the real object (Database, API, Service, etc.).
+
+@Mock
+UserRepository repository;
+
+✅ Creates a fake UserRepository.
+
+2. @InjectMocks
+
+Purpose: Injects all mock objects into the class being tested.
+
+@InjectMocks
+UserService service;
+
+If UserService uses UserRepository, Mockito automatically injects the mocked repository.
+
+✅ Used for the class under test.
+
+3. MockitoExtension
+
+Purpose: Enables Mockito annotations in JUnit 5.
+
+@ExtendWith(MockitoExtension.class)
+class UserServiceTest {
+}
+
+✅ Required when using @Mock and @InjectMocks.
+
+4. when()
+
+Purpose: Defines mock behavior.
+
+when(repository.findById(1))
+
+Think of it as:
+
+"When this method is called..."
+
+5. thenReturn()
+
+Purpose: Specifies what the mock should return.
+
+when(repository.findById(1))
+        .thenReturn(user);
+
+Meaning:
+
+When findById(1) is called, return user.
+
+6. verify()
+
+Purpose: Checks whether a method was called.
+
+verify(repository).save(user);
+
+✅ Passes if save() was called.
+
+7. times()
+
+Purpose: Verifies how many times a method was called.
+
+verify(repository, times(2)).save(user);
+
+✅ Passes if save() was called exactly 2 times.
+
+8. never()
+
+Purpose: Verifies a method was never called.
+
+verify(repository, never()).delete(user);
+
+✅ Passes if delete() was not called.
+
+9. verifyNoInteractions()
+
+Purpose: Verifies that no methods were called on the mock.
+
+verifyNoInteractions(repository);
+
+✅ Passes if nothing was called.
+
+10. verifyNoMoreInteractions()
+
+Purpose: Ensures there are no unexpected method calls.
+
+verify(repository).save(user);
+
+verifyNoMoreInteractions(repository);
+
+✅ Only save() should have been called.
+
+11. any()
+
+Purpose: Matches any value.
+
+when(repository.findById(any()))
+        .thenReturn(user);
+
+✅ Works for any input.
+
+12. eq()
+
+Purpose: Matches a specific value.
+
+when(repository.findById(eq(1)))
+        .thenReturn(user);
+
+✅ Only matches value 1.
+
+13. isNull()
+
+Purpose: Matches a null value.
+
+when(service.getUser(isNull()))
+        .thenReturn(null);
+
+✅ Used when input is expected to be null.
+
+14. ArgumentCaptor
+
+Purpose: Captures the actual argument passed to a method.
+
+ArgumentCaptor<User> captor =
+        ArgumentCaptor.forClass(User.class);
+
+verify(repository).save(captor.capture());
+
+User user = captor.getValue();
+
+✅ Useful for checking the object passed to a method.
+
+15. thenThrow()
+
+Purpose: Makes a mock throw an exception.
+
+when(repository.findById(1))
+        .thenThrow(new RuntimeException());
+
+✅ Simulates an exception.
+
+16. doThrow()
+
+Purpose: Throws an exception for void methods.
+
+doThrow(new RuntimeException())
+        .when(repository)
+        .delete(user);
+
+✅ Used only for void methods.
+
+Quick Revision Table
+Mockito Feature	Purpose
+@Mock	Creates a fake object
+@InjectMocks	Injects mocks into the class under test
+MockitoExtension	Enables Mockito in JUnit 5
+when()	Defines mock behavior
+thenReturn()	Returns a fake value
+verify()	Checks if a method was called
+times()	Checks number of method calls
+never()	Verifies a method was never called
+verifyNoInteractions()	Ensures no methods were called
+verifyNoMoreInteractions()	Ensures no extra method calls occurred
+any()	Matches any value
+eq()	Matches a specific value
+isNull()	Matches a null value
+ArgumentCaptor	Captures method arguments
+thenThrow()	Throws an exception for non-void methods
+doThrow()	Throws an exception for void methods
+
+Interview Tips
+@Mock → Create a fake dependency.
+@InjectMocks → Class being tested; injects all mocks automatically.
+when(...).thenReturn(...) → Mock a method's return value.
+verify() → Confirm a method was called.
+times(n) → Verify exact number of calls.
+never() → Verify a method was not called.
+verifyNoInteractions() → No method should be called on the mock.
+verifyNoMoreInteractions() → No additional calls after the verified ones.
+any() → Accept any argument.
+eq() → Match a specific argument.
+isNull() → Match a null argument.
+ArgumentCaptor → Inspect the actual object passed to a method.
+thenThrow() → Simulate exceptions from methods that return values.
+doThrow() → Simulate exceptions from void methods.
+
+Memory Trick
+Mock = Fake object
+InjectMocks = Class under test
+when → thenReturn = If called, return this
+verify = Was it called?
+times = How many times?
+never = Not called
+any = Any input
+eq = Exact input
+isNull = Null input
+ArgumentCaptor = Capture the passed object
+thenThrow = Exception for return methods
+doThrow = Exception for void methods
+
+
+-------------------------------------------------------------------------------------
+
