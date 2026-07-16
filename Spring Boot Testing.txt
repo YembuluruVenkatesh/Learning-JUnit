@@ -62,4 +62,53 @@ Types of Testing
 Controller      Repository
 
 -------------------------------------------------------------------------
+                   Spring Boot Testing
+
+              ┌──────────────────────────┐
+              │     Integration Test      │
+              │     @SpringBootTest       │
+              └────────────▲──────────────┘
+                           │
+              ┌────────────┴──────────────┐
+              │      Controller Test      │
+              │      @WebMvcTest          │
+              └────────────▲──────────────┘
+                           │
+              ┌────────────┴──────────────┐
+              │      Service Test         │
+              │   Mockito + JUnit         │
+              └────────────▲──────────────┘
+
+------------------------------------------------------------------------------
+
+
+  REST API
+                      │
+                      ▼
+          EmployeeController
+                      │
+         ------------------------
+         |                      |
+ Controller Test         @WebMvcTest
+                      (Completed ✅)
+                      │
+                      ▼
+              EmployeeService
+                      │
+         ------------------------
+         |                      |
+ Service Test         Mockito
+                  (Next ✅)
+                      │
+                      ▼
+            EmployeeRepository
+                      │
+         ------------------------
+         |                      |
+ Repository Test      @DataJpaTest
+                   (Next Module)
+                      │
+                      ▼
+                  H2 Database
+-------------------------------------------------------------------------------
 
