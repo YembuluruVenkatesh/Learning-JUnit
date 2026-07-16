@@ -111,4 +111,35 @@ Controller      Repository
                       ▼
                   H2 Database
 -------------------------------------------------------------------------------
+JUnit + Mockito Master Roadmap
 
+★★★★★ MODULE 1 (Completed)
+Controller Testing
+
+★★★★★ MODULE 2
+Service Layer Testing
+
+
+★★★★★ MODULE 3
+Repository Testing
+
+★★★★★ MODULE 4
+Integration Testing
+
+★★★★★ MODULE 5
+Exception Testing
+
+★★★★★ MODULE 6
+REST API Testing
+
+★★★★★ MODULE 7
+Security Testing
+
+★★★★★ MODULE 8
+TestContainers
+
+★★★★★ MODULE 9
+CI/CD with JUnit
+
+★★★★★ MODULE 10
+Production-Level Testing

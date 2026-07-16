@@ -1,8 +1,9 @@
-package com.example.JUnit.controller;
+package com.example.JUnit;
 
+import com.example.JUnit.controller.EmployeeController;
 import com.example.JUnit.model.Employee;
-import com.example.JUnit.service.EmployeeService;
 
+import com.example.JUnit.service.EmployeeService;
 import org.junit.jupiter.api.Test;
 
 import org.slf4j.Logger;
