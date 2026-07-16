@@ -1,0 +1,65 @@
+Spring Boot Testing:
+
+@SpringBootTest
+          ↓
+MockBean
+          ↓
+H2 Database
+          ↓
+@DataJpaTest
+          ↓
+@WebMvcTest
+          ↓
+MockMvc
+          ↓
+Integration Testing
+
+-----------------------------------------------
+So far, we've tested only the service layer using Mockito.
+
+Our application has multiple layers:
+
+Browser
+   │
+Controller
+   │
+Service
+   │
+Repository
+   │
+Database
+
+Mockito tests only the Service Layer.
+
+But who tests:
+
+Controller?
+JSON?
+REST API?
+HTTP Status?
+Request Validation?
+Spring Boot Configuration?
+
+------------------------------------------------------------------
+
+
+That's where Spring Boot Testing comes in.
+
+Types of Testing
+                 Spring Boot Testing
+
+                   @SpringBootTest
+                        │
+        ┌───────────────┴───────────────┐
+        │                               │
+   Integration Test                Full Context
+
+        │
+        ├──────────────┐
+        │              │
+@WebMvcTest      @DataJpaTest
+        │              │
+Controller      Repository
+
+-------------------------------------------------------------------------
+

@@ -128,4 +128,28 @@ ArgumentCaptor
 thenThrow()
 doThrow()
 
+--------------------------------------------------------------
+JUnit
+✅ Assertions
+✅ Lifecycle annotations
+✅ Parameterized Tests
+✅ Repeated Tests
+✅ Timeout Tests
+✅ Exception Testing
+Mockito
+✅ Mock
+✅ InjectMocks
+✅ Stubbing
+✅ verify()
+✅ verifyNoInteractions()
+✅ verifyNoMoreInteractions()
+✅ ArgumentCaptor
+✅ Matchers (any, eq)
+✅ Exception Testing
+Spring Boot Testing
+✅ @WebMvcTest
+✅ MockMvc
+✅ JSON Assertions
+✅ REST API Testing
+
 
