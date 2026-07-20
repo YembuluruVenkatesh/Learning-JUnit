@@ -1,0 +1,53 @@
+What is Testcontainers?
+
+Until now, our tests have used:
+
+Application
+      ↓
+Repository
+      ↓
+H2 Database (In Memory)
+
+H2 is lightweight and fast, but it is not the same database you use in production.
+
+In a real project:
+
+Application
+      ↓
+Repository
+      ↓
+PostgreSQL
+
+or
+
+MySQL
+Oracle
+SQL Server
+
+Testing only with H2 can hide issues because SQL dialects and database behaviors differ.
+
+Testcontainers solves this problem
+
+Instead of H2, Testcontainers automatically starts a real database inside Docker.
+
+JUnit Test
+      │
+      ▼
+Docker
+      │
+      ▼
+PostgreSQL Container
+      │
+      ▼
+Spring Boot
+      │
+      ▼
+Repository
+
+Advantages:
+
+✅ Real PostgreSQL
+✅ Real MySQL
+✅ No installation needed
+✅ Fresh database for every test run
+✅ Production-like environment
