@@ -1,7 +1,8 @@
-package com.example.JUnit.service;
+package com.example.JUnit;
 
 import com.example.JUnit.model.Employee;
 import com.example.JUnit.repository.EmployeeRepository;
+import com.example.JUnit.service.EmployeeService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
